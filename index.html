@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Noeski — Daisuki Kanji App</title>
+<title>Noeski - Daisuki 大好き</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -242,15 +242,16 @@ h2 {
   display: flex; gap: 20px;
   justify-content: center; flex-wrap: wrap;
   position: relative; z-index: 1;
+  align-items: flex-end;
 }
-.preview-phone {
-  width: 200px; height: 420px;
-  background: var(--bg);
+.preview-phone-img {
+  width: 180px;
   border-radius: 28px;
-  box-shadow: 0 20px 50px rgba(0,0,0,0.3), inset 0 0 0 1px rgba(255,255,255,0.1);
-  overflow: hidden;
-  display: flex; flex-direction: column;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4), inset 0 0 0 1px rgba(255,255,255,0.1);
+  transition: transform 0.3s ease;
 }
+.preview-phone-img:hover { transform: translateY(-6px); }
+.preview-phone-img.center { width: 200px; }
 .preview-phone-hero {
   background: var(--hero-bg);
   padding: 32px 14px 14px;
@@ -414,9 +415,10 @@ footer {
 @media (max-width: 768px) {
   nav ul { display: none; }
   .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 20px; }
-  .preview-phones { gap: 12px; }
-  .preview-phone { width: 160px; height: 340px; border-radius: 22px; }
-  .preview-section { padding: 36px 20px; }
+  .preview-phones { gap: 10px; }
+  .preview-phone-img { width: 130px; border-radius: 20px; }
+  .preview-phone-img.center { width: 145px; }
+  .preview-section { padding: 36px 16px; }
   section { padding: 60px 20px; }
 }
 
@@ -453,8 +455,8 @@ footer {
       <span class="hero-badge-dot"></span>
       Kanji Learning App
     </div>
-    <h1>Learn kanji with<br><span class="accent kanji-inline">大好き</span></h1>
-    <p>Daisuki makes kanji feel approachable. Learn through stories, track your mastery, and build lasting knowledge — one character at a time.</p>
+    <h1>Read Stories.<br>Master <span class="accent kanji-inline">漢字</span>.</h1>
+    <p>Daisuki teaches you kanji the way it actually sticks - through stories written for learners, not isolated drills or endless flashcard lists.</p>
 
     <div class="hero-stats">
       <div class="hero-stat">
@@ -466,7 +468,7 @@ footer {
         <div class="hero-stat-lbl">JLPT Levels</div>
       </div>
       <div class="hero-stat">
-        <div class="hero-stat-num">100+</div>
+        <div class="hero-stat-num">∞</div>
         <div class="hero-stat-lbl">Stories</div>
       </div>
     </div>
@@ -483,18 +485,18 @@ footer {
   <div class="fade-up">
     <div class="section-label">Features</div>
     <h2>A better way to learn kanji</h2>
-    <p class="section-desc">Daisuki combines story-based learning with spaced repetition to help you actually remember what you study.</p>
+    <p class="section-desc">Daisuki combines story-based learning with spaced repetition to help you master kanji and actually remember what you study.</p>
   </div>
   <div class="features-grid">
     <div class="feature-card fade-up">
       <div class="feature-icon" style="background: var(--coral-light); color: var(--coral);">物</div>
       <h3>Story-Based Learning</h3>
-      <p>Read short stories with embedded kanji. Tap any character to see readings, meanings, and usage — learning in context, not in isolation.</p>
+      <p>Read short, learner-friendly stories with kanji introduced naturally in context.</p>
     </div>
     <div class="feature-card fade-up">
       <div class="feature-icon" style="background: var(--mint-light); color: var(--mint);">復</div>
       <h3>Spaced Repetition</h3>
-      <p>An intelligent review system that tracks each kanji individually and resurfaces them right before you'd forget.</p>
+      <p>Progress kanji through four ink-inspired mastery stages, from Brushstroke to Sealed, resurface right before you'd forget.</p>
     </div>
     <div class="feature-card fade-up">
       <div class="feature-icon" style="background: var(--yellow-light); color: var(--yellow);">級</div>
@@ -525,98 +527,16 @@ footer {
     <div class="fade-up">
       <div class="section-label">Inside the App</div>
       <h2>Designed to keep you learning</h2>
-      <p class="section-desc">A warm, focused interface that gets out of your way and lets you concentrate on what matters.</p>
+      <p class="section-desc">A warm, focused interface that gets out of your way and lets you concentrate on learning kanji.</p>
     </div>
 
     <div class="preview-phones fade-up">
-      <!-- Phone 1: Home -->
-      <div class="preview-phone">
-        <div class="preview-phone-hero">
-          <div class="greeting">おはよう、Yuki!</div>
-          <div class="headline">Ready to<br>study today?</div>
-          <div class="mini-stats">
-            <div class="mini-stat"><div class="mini-stat-num">7</div><div class="mini-stat-lbl">Streak</div></div>
-            <div class="mini-stat"><div class="mini-stat-num">48</div><div class="mini-stat-lbl">Seen</div></div>
-            <div class="mini-stat"><div class="mini-stat-num">23</div><div class="mini-stat-lbl">Mastered</div></div>
-          </div>
-        </div>
-        <div class="preview-phone-body">
-          <div class="mini-cta">
-            <div class="mini-cta-text">Start Story</div>
-            <div class="mini-cta-sub">Genki I · Ch.3 · 8 kanji</div>
-          </div>
-          <div class="mini-card">
-            <div class="mini-book">
-              <div class="mini-book-icon">📖</div>
-              <div style="flex:1">
-                <div class="mini-book-title">Genki I</div>
-                <div class="mini-book-sub">JLPT N5–N4</div>
-                <div class="mini-bar"><div class="mini-bar-fill" style="width:42%"></div></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Phone 2: Kanji Grid -->
-      <div class="preview-phone">
-        <div style="padding: 32px 14px 10px;">
-          <div style="font-size: 13px; font-weight: 900; color: var(--ink);">Kanji Mastery</div>
-        </div>
-        <div class="preview-phone-body">
-          <div class="mini-grid">
-            <div class="mini-cell mastered">日</div>
-            <div class="mini-cell mastered">本</div>
-            <div class="mini-cell mastered">学</div>
-            <div class="mini-cell mastered">先</div>
-            <div class="mini-cell mastered">生</div>
-            <div class="mini-cell progress">食</div>
-            <div class="mini-cell progress">時</div>
-            <div class="mini-cell progress">間</div>
-            <div class="mini-cell dim">毎</div>
-            <div class="mini-cell dim">週</div>
-            <div class="mini-cell dim">月</div>
-            <div class="mini-cell dim">火</div>
-            <div class="mini-cell dim">水</div>
-            <div class="mini-cell dim">木</div>
-            <div class="mini-cell dim">金</div>
-            <div class="mini-cell dim">土</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Phone 3: Detail -->
-      <div class="preview-phone">
-        <div class="preview-phone-kanji-hero">
-          <div class="kanji-big">食</div>
-          <div class="reading-pills">
-            <span class="reading-pill on">ショク</span>
-            <span class="reading-pill kun">た.べる</span>
-          </div>
-          <div class="kanji-meaning">eat · food · meal</div>
-        </div>
-        <div class="preview-phone-body">
-          <div class="mini-mastery-label">Mastery</div>
-          <div class="mini-mastery-card">
-            <div class="mini-mastery-row">
-              <span class="mini-mastery-title">Hiragana → Kanji</span>
-              <span class="mini-mastery-score">3/5</span>
-            </div>
-            <div class="mini-mastery-bar"><div class="mini-mastery-bar-fill" style="width:60%"></div></div>
-          </div>
-          <div class="mini-mastery-card">
-            <div class="mini-mastery-row">
-              <span class="mini-mastery-title">Kanji → Hiragana</span>
-              <span class="mini-mastery-score">2/5</span>
-            </div>
-            <div class="mini-mastery-bar"><div class="mini-mastery-bar-fill" style="width:40%"></div></div>
-          </div>
-          <div class="mini-mastery-label">Appears In</div>
-          <div class="mini-mastery-card" style="font-family:'Noto Sans JP'; font-size: 9px; color: var(--ink2); line-height: 1.8;">
-            <span style="color:var(--coral);font-weight:700">食</span>べ物 · <span style="color:var(--coral);font-weight:700">食</span>べる · <span style="color:var(--coral);font-weight:700">食</span>事
-          </div>
-        </div>
-      </div>
+      <img src="choice.png" alt="Kanji quiz screen" class="preview-phone-img">
+      <img src="home.png" alt="Home screen" class="preview-phone-img center">
+      <img src="story.png" alt="Reading practice" class="preview-phone-img">
+      <img src="mastery.png" alt="Kanji mastery grid" class="preview-phone-img">
+      <img src="learn.png" alt="Stroke order practice" class="preview-phone-img">
+      <img src="review.png" alt="Review session" class="preview-phone-img">
     </div>
   </div>
 </section>
@@ -647,44 +567,44 @@ footer {
     <p><em>Last updated: May 2026</em></p>
 
     <h3>Information We Collect</h3>
-    <p>Daisuki collects only the minimum data necessary to provide our services. Specifically, we collect:</p>
+    <p>Daisuki is designed with privacy in mind. All study data, your kanji mastery, streak, review history, and preferences is stored locally on your device only. We do not collect or transmit this data to any server.</p>
+    <p>The only data we may receive is:</p>
     <ul style="margin: 10px 0 10px 20px; color: var(--ink2); font-size: 0.9rem; line-height: 1.8;">
-      <li><strong>Study progress and app preferences</strong> — your kanji mastery, streak, review history, and settings, stored locally on your device and optionally synced to our servers.</li>
-      <li><strong>Anonymous device identifier</strong> — a randomly generated ID used solely to sync your progress across devices. This identifier is not linked to your name, email address, or any personal information.</li>
-      <li><strong>Purchase information</strong> — subscription and purchase status processed through Apple's App Store. We do not store payment details directly.</li>
-      <li><strong>Diagnostic data</strong> — anonymised crash reports and performance data used to identify and fix technical issues.</li>
-      <li><strong>Support correspondence</strong> — if you contact us by email, we retain that correspondence to respond to your query.</li>
+      <li><strong>Purchase information</strong> - subscription and purchase status processed through Apple's App Store. We do not store payment details directly.</li>
+      <li><strong>Support correspondence</strong> - if you contact us by email, we retain that correspondence to respond to your query.</li>
     </ul>
-    <p>We do not collect your name, email address, or any personal information unless you voluntarily provide it when contacting support.</p>
+    <p>We do not collect your name, email address, device identifiers, diagnostic data, or any other personal information.</p>
 
     <h3>How We Use Your Data</h3>
-    <p>Data is used solely to deliver and improve the learning experience within the app. This includes syncing your study progress across devices, maintaining your subscription status, and diagnosing technical issues. We do not sell, rent, or share your personal data with third parties for marketing or advertising purposes.</p>
+    <p>Purchase data is used solely to verify your subscription status within the app. Support correspondence is used only to respond to your query. We do not sell, rent, or share any data with third parties for marketing or advertising purposes.</p>
 
     <h3>Data Storage &amp; Security</h3>
-    <p>Your study data is stored locally on your device and, when cloud sync is enabled, on our secure servers. Your anonymous device identifier and study data are encrypted in transit using TLS and encrypted at rest. We implement industry-standard security measures to protect your information.</p>
+    <p>All study progress and preferences are stored entirely on your device using local storage. No study data is transmitted to or stored on our servers.</p>
 
     <h3>Push Notifications</h3>
     <p>If you enable daily study reminders, we use your device's local notification system to deliver them. No notification content or scheduling data is transmitted to our servers. You can disable notifications at any time in your device's Settings.</p>
 
     <h3>Third-Party Services</h3>
-    <p>We may use the following categories of third-party services:</p>
+    <p>We use the following third-party services:</p>
     <ul style="margin: 10px 0 10px 20px; color: var(--ink2); font-size: 0.9rem; line-height: 1.8;">
-      <li><strong>Apple App Store</strong> — handles all payment processing and subscription management for Premium subscriptions.</li>
-      <li><strong>Crash reporting tools</strong> — we may use anonymised diagnostic services to identify and fix technical issues. These process only anonymised data and operate under their own privacy policies.</li>
+      <li><strong>Apple App Store</strong> - handles all payment processing and subscription management for Premium subscriptions.</li>
     </ul>
-    <p>We do not use third-party advertising networks or tracking SDKs.</p>
+    <p>We do not use third-party advertising networks, analytics SDKs, or tracking tools.</p>
 
     <h3>Data Retention</h3>
-    <p>Your study data is retained for as long as your app is installed or your account is active. If you request deletion of your data, we will remove it from our servers within 30 days. Anonymised diagnostic data may be retained for up to 12 months.</p>
+    <p>Since all study data is stored locally on your device, it is retained until you uninstall the app. If you contact us for support, we retain that correspondence for as long as reasonably necessary to resolve your query.</p>
 
     <h3>Children's Privacy</h3>
     <p>Daisuki is not directed at children under the age of 4. We do not knowingly collect personal information from children. The app carries a 4+ age rating on the App Store.</p>
 
     <h3>Your Rights</h3>
-    <p>You may request access to, correction of, or deletion of your personal data at any time by contacting us at <a href="mailto:contact@noeski.com">contact@noeski.com</a>. For deletion requests, please include "Data Deletion Request" in your subject line. If you are in the European Economic Area, you also have the right to lodge a complaint with your local data protection authority.</p>
+    <p>Because we do not collect personal data beyond support correspondence and purchase status, there is generally no personal data held by us to access, correct, or delete. If you have contacted us for support and wish to have that correspondence deleted, please reach out at <a href="mailto:contact@noeski.com">contact@noeski.com</a> with the subject line "Data Deletion Request". If you are in the European Economic Area, you also have the right to lodge a complaint with your local data protection authority.</p>
 
     <h3>Changes to This Policy</h3>
     <p>We may update this policy from time to time. Material changes will be communicated via an in-app notice. The revised date at the top of this page will always reflect when the policy was last updated.</p>
+
+    <h3>Terms of Use</h3>
+    <p>Daisuki uses Apple's Standard License Agreement. You can read the full Terms of Use at <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">apple.com/legal/internet-services/itunes/dev/stdeula</a>.</p>
 
     <h3>Contact</h3>
     <p>For any privacy-related questions, please reach out to <a href="mailto:contact@noeski.com">contact@noeski.com</a>.</p>
@@ -693,7 +613,7 @@ footer {
 
 <!-- ═══ FOOTER ═══ -->
 <footer>
-  <p>&copy; 2026 Noeski. All rights reserved.</p>
+  <p>&copy; 2026 Noeski. All rights reserved. &nbsp;·&nbsp; <a href="#privacy" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Privacy Policy</a> &nbsp;·&nbsp; <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Terms of Use</a></p>
 </footer>
 
 <!-- Scroll animations -->
